@@ -1,22 +1,37 @@
-# 🗂️ Task Manager – Frontend Challenge (React + Next.js)
+# Task Manager - Clean Architecture
 
-Aplicación de gestión de tareas desarrollada con **Next.js 16 (App Router)**, siguiendo principios de **arquitectura limpia**, gestión de estado global con **Zustand**, mocks de API con **MSW** y pruebas unitarias con **Jest + React Testing Library**.
-
----
-
-## 🚀 Demo
-
-🔗 URL desplegada: _(agregar cuando subas a Vercel)_
+🔗 **Live demo:** https://task-manager-clean-architecture.vercel.app  
+🔐 **Credenciales de prueba:**  
+Email: test@test.com  
+Password: 123456  
 
 ---
 
-## 🧪 Credenciales de acceso
+## 📌 Descripción
 
-Email: test@test.com
-Password: 123456
+Aplicación de gestión de tareas desarrollada con **Next.js 16 (App Router)**, siguiendo principios de **Clean Architecture**.  
 
+Incluye:
 
-La autenticación utiliza un **JWT simulado** mediante MSW.
+- Autenticación simulada con JWT
+- CRUD completo de tareas
+- Gestión de estado global con Zustand
+- API interna con Next.js Route Handlers
+- Pruebas unitarias con Jest + React Testing Library
+- Deploy en Vercel
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+- Next.js 16 (App Router)
+- React 18+
+- TypeScript
+- Zustand
+- Jest + React Testing Library
+- Tailwind CSS
+- Next.js Route Handlers (API interna)
+- Vercel (deploy)
 
 ---
 
@@ -24,74 +39,59 @@ La autenticación utiliza un **JWT simulado** mediante MSW.
 
 El proyecto sigue una estructura basada en **Clean Architecture**, separando responsabilidades:
 
+```text
 src/
-│
-├── domain/ # Entidades y value objects
-│
-├── application/ # Casos de uso (use cases)
-│
-├── infrastructure/ # Implementaciones concretas (API, storage, mocks)
-│
-├── presentation/ # Componentes UI y rutas
-│
-├── store/ # Estado global (Zustand)
-│
-└── app/ # Rutas Next.js (App Router)
+├── domain/           # Entidades y value objects
+├── application/      # Casos de uso (use cases)
+├── infrastructure/   # Implementaciones concretas (API, storage)
+├── presentation/     # Componentes UI y rutas
+├── store/            # Estado global (Zustand)
+└── app/              # Rutas Next.js (App Router + API)
 
 
 ### 🔹 Principios aplicados
+
 - Separación de responsabilidades
-- Inversión de dependencias (use cases dependen de contratos)
+- Inversión de dependencias (los use cases dependen de contratos)
 - Arquitectura escalable y testeable
 - Componentes desacoplados de infraestructura
 
-### Flujo de dependencias
+### 🔄 Flujo de dependencias
 
-UI (presentation) → Store/UseCases (application) → Repositories (infrastructure) → API (Next routes / MSW)
+UI (presentation)  
+→ Store / Use Cases (application)  
+→ Repositories (infrastructure)  
+→ API interna (Next.js Route Handlers)
 
 - **domain**: reglas del negocio (entidades / value objects)
 - **application**: casos de uso (login, getTasks, createTask, updateStatus, deleteTask)
-- **infrastructure**: detalles de implementación (fetch, storage, mocks)
+- **infrastructure**: implementación concreta (fetch, localStorage, API)
 - **presentation**: UI y navegación
-
-
----
-
-## 🛠️ Tecnologías utilizadas
-
-- **Next.js 16 (App Router)**
-- **React 18+**
-- **TypeScript**
-- **Zustand** (state management)
-- **MSW (Mock Service Worker)** para simular API
-- **Jest + React Testing Library**
-- **Tailwind CSS**
 
 ---
 
 ## 🔐 Autenticación
 
-- Login simulado con JWT mock.
+- Login simulado con JWT.
 - Token almacenado en `localStorage`.
-- Protección de ruta `/tasks` mediante guard.
-- Logout elimina el token.
+- Protección de ruta `/tasks` mediante `AuthGuard`.
+- Logout elimina el token y redirige a `/login`.
 
 ---
 
 ## 📦 Funcionalidades
 
 ✅ Login con autenticación simulada  
-✅ Listado de tareas  
+✅ Listado de tareas desde API interna  
 ✅ Crear nueva tarea  
 ✅ Actualizar estado (todo / in_progress / done)  
 ✅ Eliminar tarea  
-✅ UI responsive  
+✅ UI responsive (Tailwind CSS)  
 ✅ Manejo de loading y errores  
 ✅ Estado global con Zustand  
-✅ Mock API con MSW  
+✅ API implementada con Next.js Route Handlers  
 ✅ Cobertura de pruebas superior al 70%
 
----
 
 ## 🧪 Testing
 
@@ -103,28 +103,40 @@ Se implementaron pruebas unitarias para:
 - Store (Zustand)
 - Componentes y rutas protegidas
 
-### Ejecutar tests
+### ▶ Ejecutar tests
 
 ```bash
 npm test
-Ejecutar con coverage
+▶ Ejecutar con coverage
 npm run test:coverage
 Cobertura actual: ~90%
 
-🧰 Instalación y ejecución
-1️⃣ Clonar repositorio
-git clone <url-del-repo>
-cd task-manager
-2️⃣ Instalar dependencias
+## 🎯 Decisiones Técnicas
+
+- Se eligió **Zustand** por su simplicidad y bajo boilerplate frente a Redux.
+- Se utilizó **Clean Architecture** para desacoplar UI de la lógica de negocio.
+- Se implementaron **Next.js Route Handlers** para cumplir el requisito de API desplegable.
+- Se priorizó alta cobertura de pruebas para garantizar confiabilidad y mantenibilidad.
+- Se utilizó Tailwind CSS para acelerar el desarrollo UI manteniendo consistencia visual.
+
+# 🧰 Instalación y ejecución
+
+### 1️⃣ Clonar repositorio
+
+```bash
+git clone https://github.com/CarolinaMendoza/task-manager-clean-architecture.git
+cd task-manager-clean-architecture
+### 2️⃣ Instalar dependencias
 npm install
-3️⃣ Ejecutar en desarrollo
+### 3️⃣ Ejecutar en desarrollo
 npm run dev
-Abrir:
+Abrir en el navegador:
 
 http://localhost:3000
-🧩 API Mock (MSW)
-La aplicación utiliza MSW para interceptar las llamadas a:
+🌐 API (Next.js Route Handlers)
+La aplicación incluye una API interna implementada con Next.js Route Handlers, desplegada junto con la aplicación en Vercel.
 
+Endpoints disponibles
 POST /api/login
 
 GET /api/tasks
@@ -135,31 +147,11 @@ PATCH /api/tasks/:id
 
 DELETE /api/tasks/:id
 
+⚠️ Nota:
+La persistencia es in-memory (en memoria).
+En entornos serverless como Vercel, el estado puede reiniciarse si la instancia se recicla.
+En un entorno real se utilizaría una base de datos.
 
-## 🌐 API (Next.js Route Handlers)
-
-Además del mock con MSW, el proyecto incluye una API mínima en Next.js para cumplir el entregable de “URL de API”.
-
-Endpoints:
-
-- `POST /api/login`
-- `GET /api/tasks`
-- `POST /api/tasks`
-- `PATCH /api/tasks/:id`
-- `DELETE /api/tasks/:id`
-
-> Nota: La persistencia es en memoria (in-memory). En ambientes serverless (como Vercel), el estado puede reiniciarse si el runtime se recicla. Para un entorno real se usaría una base de datos.
-
-## 🧪 Mocking con MSW (solo desarrollo)
-
-En desarrollo se utiliza MSW para simular integración con la API sin depender del servidor.
-
-Activación:
-NEXT_PUBLIC_API_MOCKING=enabled
-
-Recomendación:
-- Dev: MSW ON (intercepta `/api/*`)
-- Producción: MSW OFF y usa la API real de Next (`/api/*`)
 
 👩‍💻 Autor
 Desarrollado por Carolina
@@ -167,25 +159,13 @@ Frontend Developer – React / Next.js
 
 
 ---
+## ✅ Checklist del Reto
 
-# 🔥 Esto está alineado al reto
-
-✔ Arquitectura limpia  
-✔ Estado global  
-✔ Mocks  
-✔ JWT simulado  
-✔ Tests + coverage  
-✔ Explicación clara  
-✔ Profesional  
-
----
-
-## 🚀 Siguiente paso
-
-Ahora toca:
-
-1. Subir a GitHub
-2. Deploy en Vercel
-3. Poner la URL en el README
-
-¿Vamos con deploy a Vercel ahora?
+- [x] Autenticación simulada con JWT
+- [x] CRUD completo de tareas
+- [x] Gestión de estado global
+- [x] Arquitectura limpia
+- [x] Mocks para integración API
+- [x] API desplegada
+- [x] Cobertura de pruebas > 70%
+- [x] Deploy en producción
